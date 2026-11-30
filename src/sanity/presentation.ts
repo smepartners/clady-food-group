@@ -27,6 +27,9 @@ export const presentationLocations: PresentationPluginOptions["resolve"] = {
     whiteLabelCoffeePage: defineLocations({
       locations: [{ title: "White Label Coffee page", href: "/private-label/coffee" }],
     }),
+    whiteLabelPowderedDrinksPage: defineLocations({
+      locations: [{ title: "White Label Powdered Drinks page", href: "/private-label/powdered-drinks" }],
+    }),
     csrPage: defineLocations({
       locations: [{ title: "CSR page", href: "/csr" }],
     }),

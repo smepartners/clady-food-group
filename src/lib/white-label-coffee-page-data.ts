@@ -180,7 +180,11 @@ const FALLBACK: WhiteLabelCoffeePageContent = {
       heading: "We also make white label powdered drinks",
       body: "Hot chocolate, instant coffee mixes, toppings and functional blends, through Dutch Maid, Innainstant and Evolving State.",
       linkLabel: "See powdered drinks",
-      href: "/private-label",
+      // Nov 2026 (round 2, George): now that a dedicated page exists,
+      // point here instead of the generic /private-label overview - see
+      // the schema field's own description ("Where 'powdered drinks'
+      // lives once that page/section exists").
+      href: "/private-label/powdered-drinks",
     },
     {
       _key: "fallback-closing-cta",

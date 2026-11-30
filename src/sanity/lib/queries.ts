@@ -64,6 +64,10 @@ export const WHITE_LABEL_COFFEE_PAGE_QUERY = defineQuery(`
   *[_type == "whiteLabelCoffeePage"][0] { hero, sections }
 `);
 
+export const WHITE_LABEL_POWDERED_DRINKS_PAGE_QUERY = defineQuery(`
+  *[_type == "whiteLabelPowderedDrinksPage"][0] { hero, sections }
+`);
+
 export const CSR_PAGE_QUERY = defineQuery(`
   *[_type == "csrPage"][0] { hero, sections }
 `);

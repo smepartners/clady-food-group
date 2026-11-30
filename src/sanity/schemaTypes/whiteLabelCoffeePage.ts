@@ -140,7 +140,33 @@ export default defineType({
                   name: "innovationCard",
                   fields: [
                     defineField({ name: "title", title: "Title", type: "string" }),
-                    defineField({ name: "body", title: "Body", type: "text", rows: 3 }),
+                    defineField({ name: "body", title: "Body", type: "text", rows: 3, description: "Shown only when the card has no tags below." }),
+                    // Added Nov 2026 (round 2) alongside the page.tsx
+                    // rebuild - the first card renders as a tag grid
+                    // (trend icon + label per tag) rather than a body
+                    // paragraph when this is filled in.
+                    defineField({ name: "tags", title: "Tags (renders as an icon grid instead of body text)", type: "array", of: [{ type: "string" }] }),
+                  ],
+                },
+              ],
+            }),
+            // Added Nov 2026 (round 2) - the client's own "White label
+            // copy" brief has a third "Our development process"
+            // subsection here (Brief, Development, Tasting and
+            // refinement, Specification sign-off, Launch and
+            // consistency) that hadn't made it onto the page - see the
+            // innovationBlock render case comment in page.tsx.
+            defineField({
+              name: "process",
+              title: "Our development process (steps)",
+              type: "array",
+              of: [
+                {
+                  type: "object",
+                  name: "step",
+                  fields: [
+                    defineField({ name: "title", title: "Title", type: "string" }),
+                    defineField({ name: "body", title: "Body", type: "string" }),
                   ],
                 },
               ],
@@ -155,7 +181,28 @@ export default defineType({
           fields: [
             defineField({ name: "hidden", title: "Hide this section", description: "Temporarily hide this section from the live site without deleting its content.", type: "boolean", initialValue: false }),
             defineField({ name: "heading", title: "Heading", type: "string" }),
-            defineField({ name: "formats", title: "Formats", type: "array", of: [{ type: "string" }] }),
+            // Added Nov 2026 (round 2) - was a flat list of format names.
+            // The client's "White label copy" brief has a full table here
+            // (format / ideal for / typical uses), which the page wasn't
+            // using at all - see the formatsBlock render case comment in
+            // page.tsx.
+            defineField({ name: "intro", title: "Intro line", type: "text", rows: 3 }),
+            defineField({
+              name: "formats",
+              title: "Formats",
+              type: "array",
+              of: [
+                {
+                  type: "object",
+                  name: "format",
+                  fields: [
+                    defineField({ name: "name", title: "Name", type: "string" }),
+                    defineField({ name: "idealFor", title: "Ideal for", type: "string" }),
+                    defineField({ name: "typicalUses", title: "Typical uses", type: "string" }),
+                  ],
+                },
+              ],
+            }),
             defineField({ name: "note", title: "Note", type: "string" }),
           ],
           preview: { prepare: () => ({ title: "Formats we pack into", subtitle: "Section" }) },

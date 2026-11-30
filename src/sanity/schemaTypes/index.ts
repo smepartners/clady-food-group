@@ -12,6 +12,7 @@ import homePage from "./homePage";
 import aboutPage from "./aboutPage";
 import privateLabelPage from "./privateLabelPage";
 import whiteLabelCoffeePage from "./whiteLabelCoffeePage";
+import whiteLabelPowderedDrinksPage from "./whiteLabelPowderedDrinksPage";
 import csrPage from "./csrPage";
 import contactPage from "./contactPage";
 import flexiblePage from "./flexiblePage";
@@ -41,6 +42,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     aboutPage,
     privateLabelPage,
     whiteLabelCoffeePage,
+    whiteLabelPowderedDrinksPage,
     csrPage,
     contactPage,
     flexiblePage,

@@ -29,6 +29,7 @@ const PAGE_SINGLETONS = [
   { type: "aboutPage", title: "About page" },
   { type: "privateLabelPage", title: "Private Label page" },
   { type: "whiteLabelCoffeePage", title: "White Label Coffee page" },
+  { type: "whiteLabelPowderedDrinksPage", title: "White Label Powdered Drinks page" },
   { type: "csrPage", title: "CSR page" },
   { type: "contactPage", title: "Contact page" },
 ] as const;

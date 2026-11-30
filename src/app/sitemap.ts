@@ -12,7 +12,7 @@ import { getFlexiblePageSlugs } from "@/lib/flexible-page-data";
 // edit. /studio (Sanity admin) and /api (contact-form endpoint) are
 // excluded - see the matching note in robots.ts.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticRoutes = ["", "/about", "/private-label", "/private-label/coffee", "/csr", "/brands", "/contact"];
+  const staticRoutes = ["", "/about", "/private-label", "/private-label/coffee", "/private-label/powdered-drinks", "/csr", "/brands", "/contact"];
 
   const flexibleSlugs = await getFlexiblePageSlugs();
 
