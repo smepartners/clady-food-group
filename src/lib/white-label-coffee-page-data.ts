@@ -5,6 +5,7 @@ import { WHITE_LABEL_COFFEE_PAGE_QUERY } from "@/sanity/lib/queries";
 export type SectorData = { name: string; body: string; icon: string; tone: "gold" | "green" | "olive" };
 export type StepData = { title: string; body: string };
 export type InnovationCardData = { title: string; body: string; tags?: string[] };
+export type FormatData = { name: string; idealFor: string; typicalUses: string };
 
 // Rebuilt Nov 2026 alongside the schema change that moved every page
 // section (including the group-scale stats band, previously fixed) into
@@ -15,8 +16,32 @@ export type SectorsBlockSection = { _key: string; _type: "sectorsBlock"; hidden?
 export type OfferBlockSection = { _key: string; _type: "offerBlock"; hidden?: boolean; heading?: string; bullets?: string[]; image?: string };
 export type HowItWorksBlockSection = { _key: string; _type: "howItWorksBlock"; hidden?: boolean; heading?: string; intro?: string; steps?: StepData[] };
 export type ScaleStatsBlockSection = { _key: string; _type: "scaleStatsBlock"; hidden?: boolean; heading?: string; intro?: string };
-export type InnovationBlockSection = { _key: string; _type: "innovationBlock"; hidden?: boolean; heading?: string; cards?: InnovationCardData[] };
-export type FormatsBlockSection = { _key: string; _type: "formatsBlock"; hidden?: boolean; heading?: string; formats?: string[]; note?: string };
+export type InnovationBlockSection = {
+  _key: string;
+  _type: "innovationBlock";
+  hidden?: boolean;
+  heading?: string;
+  cards?: InnovationCardData[];
+  // Added Nov 2026 - the client's own "White label copy" brief has a
+  // third "Our development process" subsection here (Brief, Development,
+  // Tasting and refinement, Specification sign-off, Launch and
+  // consistency) that hadn't made it onto the page yet - see the comment
+  // on the innovationBlock render case in page.tsx.
+  process?: StepData[];
+};
+export type FormatsBlockSection = {
+  _key: string;
+  _type: "formatsBlock";
+  hidden?: boolean;
+  heading?: string;
+  // Nov 2026: was a flat string[] of format names. The client's "White
+  // label copy" brief has a full table here (format / ideal for / typical
+  // uses - see the fallback below), which the page wasn't using at all -
+  // see the formatsBlock render case comment in page.tsx.
+  intro?: string;
+  formats?: FormatData[];
+  note?: string;
+};
 export type CrossSellBlockSection = { _key: string; _type: "crossSellBlock"; hidden?: boolean; heading?: string; body?: string; linkLabel?: string; href?: string };
 export type ClosingCtaBlockSection = { _key: string; _type: "closingCtaBlock"; hidden?: boolean; heading?: string; body?: string; ctaLabel?: string };
 
@@ -124,19 +149,28 @@ const FALLBACK: WhiteLabelCoffeePageContent = {
           body: "We match taste, colour, aroma and mouthfeel of your current product, lock it in as a fixed spec, and check it batch by batch.",
         },
       ],
+      process: [
+        { title: "Brief", body: "Tell us what you're looking for: a new concept, a reformulation or a match" },
+        { title: "Development", body: "We create initial recipes and sample blends" },
+        { title: "Tasting and refinement", body: "We work through feedback with you until it's right" },
+        { title: "Specification sign-off", body: "The final recipe is documented and approved" },
+        { title: "Launch and consistency", body: "We move into production with quality checks on every batch" },
+      ],
     },
     {
       _key: "fallback-formats",
       _type: "formatsBlock",
       heading: "The right pack for every channel",
+      intro:
+        "A great product needs the right pack. We fill coffee and powdered drinks into a wide range of formats, from single-serve sticks for the hotel tray to bulk catering packs for busy kitchens and vending machines, so your range works wherever your customers buy and drink.",
       formats: [
-        "Pouches",
-        "Cans & tins",
-        "Tubes",
-        "Boxes & cartons",
-        "Single-portion sticks & sachets",
-        "Consumer sizes",
-        "Catering sizes",
+        { name: "Pouches", idealFor: "Retail, online, food service", typicalUses: "Ground and whole bean coffee, hot chocolate, functional blends" },
+        { name: "Cans & tins", idealFor: "Premium retail, gifting", typicalUses: "Hot chocolate, speciality instant, luxury coffee" },
+        { name: "Tubes", idealFor: "Retail, gifting, wellness", typicalUses: "Hot chocolate, functional drinks, sampling ranges" },
+        { name: "Boxes & cartons", idealFor: "Retail, multipacks, food service", typicalUses: "Sachet and stick multipacks, gift sets" },
+        { name: "Single-portion sticks & sachets", idealFor: "Hotels, hospitality, travel, vending, sampling", typicalUses: "Instant coffee, hot chocolate, whitener, functional drinks" },
+        { name: "Consumer sizes", idealFor: "Supermarkets, convenience, online", typicalUses: "Everyday shelf packs" },
+        { name: "Catering sizes", idealFor: "Cafés, contract catering, vending, wholesale", typicalUses: "Bulk coffee and powders" },
       ],
       note: "Not sure which format is right? We'll recommend options based on channel, shelf life, price point and sustainability goals.",
     },

@@ -303,53 +303,91 @@ export default async function WhiteLabelCoffeePage() {
         );
       case "innovationBlock": {
         const cards = section.cards ?? [];
+        const process = section.process ?? [];
         return (
           // Innovation & blend development - folded into this page rather
           // than built as its own (no independent search volume for
           // "blend development" style terms - see the keyword research).
           //
-          // Nov 2026 (Zoe): "this feels like it needs some photography" -
-          // there's no real flavour/ingredient photography to put here, so
-          // each card now gets icon treatment instead: the first card's
-          // trends are broken out into individual tagged chips (one icon
-          // per trend) rather than a single wall-of-text sentence, and the
-          // second gets a leading icon. A lighter-weight stand-in for
-          // photography, not a replacement for it.
-          <Section key={section._key} className="bg-cream-200/40">
-            <Reveal>
-              <h2 className="text-center text-2xl font-semibold text-green-700 sm:text-3xl">
+          // Nov 2026 (Zoe, round 2): "green v cream isn't balanced enough -
+          // multiple sections with cream backgrounds leave too much empty
+          // space around the content". From How it works to the closing
+          // CTA, four sections in a row (this one, scale stats, formats,
+          // cross-sell) were all on the page's plain cream background, with
+          // only two full-bleed dark bands on the whole page (How it works
+          // and the closing CTA). Rebuilt as its own full-bleed dark,
+          // gold-textured band - the same treatment as How it works - to
+          // break that run up, rather than just re-tinting it.
+          //
+          // Also picked up the client's own "White label copy" brief,
+          // which turned out to have a third "Our development process"
+          // subsection here (Brief, Development, Tasting and refinement,
+          // Specification sign-off, Launch and consistency) that hadn't
+          // made it onto the page at all - added below the two cards, in
+          // the same vertical numbered-step style as How it works.
+          //
+          // The two cards keep their Nov 2026 icon treatment (trend chips
+          // on the first, a leading icon on the second) - still a
+          // lighter-weight stand-in for real flavour/ingredient photography
+          // rather than a replacement for it, now restyled for the dark
+          // background.
+          <Section key={section._key} className="relative overflow-hidden bg-green-900">
+            <TextureOverlay texture="/texture-leather-gold.jpg" watermark="/logo-icon-watermark-gold.png" />
+            <Reveal className="relative">
+              <h2 className="text-center text-2xl font-semibold text-cream-100 sm:text-3xl">
                 {section.heading}
               </h2>
             </Reveal>
-            <RevealStagger className="mt-10 grid gap-8 sm:grid-cols-2">
+            <RevealStagger className="relative mt-10 grid gap-6 sm:grid-cols-2">
               {cards.map((c) => (
-                <div key={c.title} className="rounded-xl border border-cream-200 bg-cream-100 p-6">
+                <div key={c.title} className="rounded-xl border border-cream-100/15 bg-cream-100/5 p-6">
                   {!c.tags?.length ? (
-                    <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-green-700/10 text-green-700">
+                    <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-gold-500/15 text-gold-500 ring-1 ring-inset ring-gold-500/30">
                       <SealCheck size={20} weight="bold" />
                     </div>
                   ) : null}
-                  <h3 className="font-semibold text-ink">{c.title}</h3>
+                  <h3 className="font-semibold text-cream-100">{c.title}</h3>
                   {c.tags?.length ? (
                     <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                       {c.tags.map((tag) => {
                         const TagIcon = trendIcon(tag);
                         return (
                           <li key={tag} className="flex items-center gap-2.5">
-                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-green-700/10 text-green-700">
+                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold-500/15 text-gold-500 ring-1 ring-inset ring-gold-500/30">
                               <TagIcon size={16} weight="bold" />
                             </span>
-                            <span className="text-sm text-ink-soft">{tag}</span>
+                            <span className="text-sm text-cream-100/80">{tag}</span>
                           </li>
                         );
                       })}
                     </ul>
                   ) : (
-                    <p className="mt-2 text-sm leading-relaxed text-ink-soft">{c.body}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-cream-100/75">{c.body}</p>
                   )}
                 </div>
               ))}
             </RevealStagger>
+            {process.length ? (
+              <div className="relative mt-14">
+                <h3 className="text-lg font-semibold text-cream-100">Our development process</h3>
+                <RevealStagger className="mt-6 divide-y divide-cream-100/10 border-t border-cream-100/10">
+                  {process.map((s, i) => (
+                    <div
+                      key={s.title}
+                      className="group flex flex-col gap-3 py-6 sm:flex-row sm:items-center sm:gap-10"
+                    >
+                      <div className="flex items-center gap-4 sm:w-64 sm:shrink-0">
+                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold-500/15 text-sm font-semibold text-gold-500 ring-1 ring-inset ring-gold-500/30 transition duration-300 group-hover:scale-105">
+                          {i + 1}
+                        </span>
+                        <h4 className="font-semibold text-cream-100">{s.title}</h4>
+                      </div>
+                      <p className="max-w-xl text-sm text-cream-100/70">{s.body}</p>
+                    </div>
+                  ))}
+                </RevealStagger>
+              </div>
+            ) : null}
           </Section>
         );
       }
@@ -359,38 +397,58 @@ export default async function WhiteLabelCoffeePage() {
           // Formats we pack into - also folded in (no independent search
           // volume of its own either).
           //
-          // Nov 2026 (Zoe): "these lozenges don't work, they feel like they
-          // should be clickable/buttons" - the Pill row (which elsewhere on
-          // the site IS a real link/button, see ui.tsx's Pill component) was
-          // reading as interactive controls, not a plain list of formats.
-          // Rebuilt as a grid of static icon tiles instead, so nothing here
-          // looks clickable. Icons are generic Phosphor stand-ins per
-          // format (see FORMAT_ICONS above) rather than bespoke pack-shape
-          // graphics - flagged to the client as a follow-up if they'd
-          // rather have real illustrations/photography per format.
+          // Nov 2026 (Zoe, round 1): "these lozenges don't work, they feel
+          // like they should be clickable/buttons" - replaced the Pill row
+          // with static tiles.
+          //
+          // Nov 2026 (Zoe, round 2): "icons are so small you can't really
+          // see them - could these be bigger and used in a left to right
+          // carousel with headings under each?" Rebuilt again: bigger icon
+          // badges (48px, up from 44px... the icon itself goes from 20px to
+          // 28px, which is most of what was making them hard to see), in a
+          // horizontally scrollable row (native scroll + snap, swipeable on
+          // touch, draggable with a trackpad/scrollwheel on desktop) rather
+          // than a fixed grid, with the format name as a heading under each
+          // icon. Also picked up the "ideal for"/"typical uses" copy from
+          // the client's own brief, which the page wasn't showing at all -
+          // each card now carries real supporting detail instead of just a
+          // bare label.
           <Section key={section._key}>
             <Reveal>
               <h2 className="text-center text-2xl font-semibold text-green-700 sm:text-3xl">
                 {section.heading}
               </h2>
+              {section.intro ? (
+                <p className="mx-auto mt-4 max-w-2xl text-center text-ink-soft">{section.intro}</p>
+              ) : null}
             </Reveal>
-            <RevealStagger className="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
+            <RevealStagger
+              className="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4"
+            >
               {formats.map((f) => {
-                const FormatIcon = FORMAT_ICONS[f] ?? Package;
+                const FormatIcon = FORMAT_ICONS[f.name] ?? Package;
                 return (
                   <div
-                    key={f}
-                    className="flex flex-col items-center gap-3 rounded-xl border border-cream-200 bg-cream-100 px-4 py-6 text-center"
+                    key={f.name}
+                    className="flex w-64 shrink-0 snap-start flex-col items-center gap-3 rounded-xl border border-cream-200 bg-cream-100 px-6 py-8 text-center"
                   >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-green-700/10 text-green-700">
-                      <FormatIcon size={20} weight="bold" />
+                    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-green-700/10 text-green-700">
+                      <FormatIcon size={28} weight="bold" />
                     </div>
-                    <p className="text-sm font-medium text-ink">{f}</p>
+                    <h3 className="font-semibold text-ink">{f.name}</h3>
+                    <p className="text-xs text-ink-soft">
+                      <span className="font-medium text-olive-600">Ideal for </span>
+                      {f.idealFor}
+                    </p>
+                    <p className="text-xs text-ink-soft">
+                      <span className="font-medium text-olive-600">Typical uses </span>
+                      {f.typicalUses}
+                    </p>
                   </div>
                 );
               })}
             </RevealStagger>
-            <p className="mx-auto mt-8 max-w-xl text-center text-sm text-ink-soft">
+            <p className="mx-auto mt-6 max-w-xl text-center text-sm text-ink-soft">
               {section.note}
             </p>
           </Section>
