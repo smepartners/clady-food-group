@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import type { ComponentType } from "react";
 import type { IconWeight } from "@phosphor-icons/react";
 import {
@@ -16,6 +17,8 @@ import {
   Tray,
   Sparkle,
   Cookie,
+  ChatCircleText,
+  ArrowRight,
   Heart,
   FlowerLotus,
   Snowflake,
@@ -449,10 +452,32 @@ export default async function WhiteLabelCoffeePage() {
                   </div>
                 );
               })}
+              {/* Dec 2026 (George): "seeing as we have an odd number of
+                  boxes for that section, maybe we make a final one which
+                  is an enquire box?" - 7 formats left the grid's last row
+                  short on lg screens (3 of 4 filled); rather than pad the
+                  layout, the 8th tile is a real enquire CTA, carrying the
+                  "not sure which format's right" copy that used to sit in
+                  a separate line below the grid (dropped from here now
+                  that it lives in the tile). Same card shape/size as the
+                  other seven so the grid stays even, but filled solid
+                  green rather than cream so it still reads as the odd
+                  one out - a CTA, not an eighth format. */}
+              <Link
+                href="/contact"
+                className="group flex flex-col items-center justify-center gap-3 rounded-xl bg-green-700 px-6 py-8 text-center text-cream-100 shadow-lg shadow-green-700/20 transition duration-300 hover:-translate-y-0.5 hover:bg-green-900"
+              >
+                <div className="flex h-18 w-18 items-center justify-center rounded-full bg-cream-100/15 text-cream-100">
+                  <ChatCircleText size={32} weight="bold" />
+                </div>
+                <h3 className="font-semibold text-cream-100">Not sure which format&rsquo;s right?</h3>
+                <p className="text-xs text-cream-100/75">{section.note}</p>
+                <span className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-cream-100">
+                  Get in touch
+                  <ArrowRight size={14} weight="bold" className="transition duration-300 group-hover:translate-x-1" />
+                </span>
+              </Link>
             </RevealStagger>
-            <p className="mx-auto mt-6 max-w-xl text-center text-sm text-ink-soft">
-              {section.note}
-            </p>
           </Section>
         );
       }
