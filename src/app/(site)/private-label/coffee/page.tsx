@@ -403,16 +403,18 @@ export default async function WhiteLabelCoffeePage() {
           //
           // Nov 2026 (Zoe, round 2): "icons are so small you can't really
           // see them - could these be bigger and used in a left to right
-          // carousel with headings under each?" Rebuilt again: bigger icon
-          // badges (48px, up from 44px... the icon itself goes from 20px to
-          // 28px, which is most of what was making them hard to see), in a
-          // horizontally scrollable row (native scroll + snap, swipeable on
-          // touch, draggable with a trackpad/scrollwheel on desktop) rather
-          // than a fixed grid, with the format name as a heading under each
-          // icon. Also picked up the "ideal for"/"typical uses" copy from
-          // the client's own brief, which the page wasn't showing at all -
-          // each card now carries real supporting detail instead of just a
-          // bare label.
+          // carousel with headings under each?" Rebuilt as a horizontally
+          // scrollable row with bigger icons and real supporting copy.
+          //
+          // Dec 2026 (George): "why are we doing horizontal scroll, can it
+          // be a carousel or a larger grid?" - the scroll row had no visible
+          // controls, so on desktop it just looked like static tiles with
+          // extra ones hidden off-screen rather than reading as deliberately
+          // swipeable. Rebuilt again as a wrapping grid (George's preferred
+          // option over adding carousel arrows/dots) - all 7 formats visible
+          // at once, nothing hidden, icon badges sized up again (64px to
+          // 72px, icon itself 28px to 32px) now that there's no fixed-width
+          // card constraining them.
           <Section key={section._key}>
             <Reveal>
               <h2 className="text-center text-2xl font-semibold text-green-700 sm:text-3xl">
@@ -423,17 +425,17 @@ export default async function WhiteLabelCoffeePage() {
               ) : null}
             </Reveal>
             <RevealStagger
-              className="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4"
+              className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4"
             >
               {formats.map((f) => {
                 const FormatIcon = FORMAT_ICONS[f.name] ?? Package;
                 return (
                   <div
                     key={f.name}
-                    className="flex w-64 shrink-0 snap-start flex-col items-center gap-3 rounded-xl border border-cream-200 bg-cream-100 px-6 py-8 text-center"
+                    className="flex flex-col items-center gap-3 rounded-xl border border-cream-200 bg-cream-100 px-6 py-8 text-center"
                   >
-                    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-green-700/10 text-green-700">
-                      <FormatIcon size={28} weight="bold" />
+                    <div className="flex h-18 w-18 items-center justify-center rounded-full bg-green-700/10 text-green-700">
+                      <FormatIcon size={32} weight="bold" />
                     </div>
                     <h3 className="font-semibold text-ink">{f.name}</h3>
                     <p className="text-xs text-ink-soft">
