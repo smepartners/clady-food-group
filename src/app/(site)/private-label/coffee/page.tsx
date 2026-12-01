@@ -34,7 +34,6 @@ import {
   TextureOverlay,
   StatTile,
   IconFeature,
-  Pill,
   AccentRule,
 } from "@/components/ui";
 import { Reveal, RevealStagger } from "@/components/reveal";
@@ -152,35 +151,42 @@ export default async function WhiteLabelCoffeePage() {
           // text underneath centralised to them" plus "the background
           // colour on this is too similar to the one above so doesn't
           // provide distinction - maybe a darker colour and/or the
-          // monogram". Rather than tint the plain page background, this now
-          // gets its own self-contained dark panel - the same "texture
-          // background" treatment as AccreditationGrid (deep green, gold
-          // leather texture + monogram watermark, content floating on top)
-          // - with each sector's icon enlarged into its own cream disc and
-          // its title/body centred beneath it.
-          <Section key={section._key}>
-            <div className="relative overflow-hidden rounded-3xl bg-green-900 px-6 py-12 sm:px-10 sm:py-16">
-              <TextureOverlay texture="/texture-leather-gold.jpg" watermark="/logo-icon-watermark-gold.png" blend="mix-blend-soft-light" opacity="opacity-60" />
-              <Reveal className="relative">
-                <h2 className="text-center text-2xl font-semibold text-cream-100 sm:text-3xl">
-                  {section.heading}
-                </h2>
-              </Reveal>
-              <RevealStagger className="relative mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
-                {sectors.map((s) => {
-                  const SectorIcon = SECTOR_ICONS[s.icon] ?? Coffee;
-                  return (
-                    <div key={s.name} className="group flex flex-col items-center text-center">
-                      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-cream-100 text-green-700 shadow-lg transition duration-300 group-hover:-translate-y-0.5 group-hover:scale-105">
-                        <SectorIcon size={28} weight="bold" />
-                      </div>
-                      <h3 className="mt-4 font-semibold text-cream-100">{s.name}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-cream-100/70">{s.body}</p>
+          // monogram" - given its own dark, gold-textured treatment
+          // (deep green, gold leather texture + monogram watermark), with
+          // each sector's icon enlarged into its own cream disc and its
+          // title/body centred beneath it.
+          //
+          // Dec 2026 (George): "even out" the green v cream balance
+          // properly - this used to be a cream Section with the dark
+          // treatment confined to a rounded floating card inside it, so
+          // its own outer margins stayed cream, leaving Intro, this and
+          // What we can offer as three cream sections in a row before the
+          // first full-bleed dark band (How it works). Rebuilt as a true
+          // full-bleed dark Section instead (same pattern as How it works/
+          // Innovation below) so the page now alternates cream/dark almost
+          // every section rather than running several cream sections
+          // together.
+          <Section key={section._key} className="relative overflow-hidden bg-green-900">
+            <TextureOverlay texture="/texture-leather-gold.jpg" watermark="/logo-icon-watermark-gold.png" blend="mix-blend-soft-light" opacity="opacity-60" />
+            <Reveal className="relative">
+              <h2 className="text-center text-2xl font-semibold text-cream-100 sm:text-3xl">
+                {section.heading}
+              </h2>
+            </Reveal>
+            <RevealStagger className="relative mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
+              {sectors.map((s) => {
+                const SectorIcon = SECTOR_ICONS[s.icon] ?? Coffee;
+                return (
+                  <div key={s.name} className="group flex flex-col items-center text-center">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-cream-100 text-green-700 shadow-lg transition duration-300 group-hover:-translate-y-0.5 group-hover:scale-105">
+                      <SectorIcon size={28} weight="bold" />
                     </div>
-                  );
-                })}
-              </RevealStagger>
-            </div>
+                    <h3 className="mt-4 font-semibold text-cream-100">{s.name}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-cream-100/70">{s.body}</p>
+                  </div>
+                );
+              })}
+            </RevealStagger>
           </Section>
         );
       }
@@ -511,17 +517,30 @@ export default async function WhiteLabelCoffeePage() {
         return (
           // Cross-sell to powdered drinks - a different product line, so
           // linked out to rather than written in full here.
-          <Section key={section._key} pad="pb-14 sm:pb-20">
-            <Reveal className="flex flex-col items-center justify-between gap-6 rounded-xl border border-cream-200 bg-cream-200/40 p-8 text-center sm:flex-row sm:text-left">
-              <div>
-                <h3 className="text-lg font-semibold text-ink">{section.heading}</h3>
-                <p className="mt-2 text-sm text-ink-soft">{section.body}</p>
-              </div>
-              <Pill href={section.href}>
-                {section.linkLabel}
-              </Pill>
-            </Reveal>
-          </Section>
+          //
+          // Dec 2026 (George): "even out" the green v cream balance
+          // properly - this used to be a bordered cream card sitting on
+          // the plain page background, directly after Formats (also
+          // cream) - the second run of back-to-back cream sections Zoe
+          // flagged, right before the closing CTA. The closing CTA below
+          // is already a full-bleed green-700 band, so rather than a
+          // separate cream card here, this is now the same colour with no
+          // bottom padding of its own - the two read as one continuous
+          // dark finale (cross-sell line, then the main CTA) instead of
+          // cream, cream, dark.
+          <section key={section._key} className="relative bg-green-700 pt-10 text-center sm:pt-14">
+            <Container>
+              <Reveal>
+                <h3 className="text-lg font-semibold text-cream-100">{section.heading}</h3>
+                <p className="mx-auto mt-2 max-w-md text-sm text-cream-100/80">{section.body}</p>
+                <div className="mt-6 flex justify-center">
+                  <CTAButton href={section.href ?? "/contact"} tone="inverted">
+                    {section.linkLabel}
+                  </CTAButton>
+                </div>
+              </Reveal>
+            </Container>
+          </section>
         );
       case "closingCtaBlock":
         return (
