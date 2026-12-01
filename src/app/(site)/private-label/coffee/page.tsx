@@ -427,6 +427,17 @@ export default async function WhiteLabelCoffeePage() {
                 <p className="mx-auto mt-4 max-w-2xl text-center text-ink-soft">{section.intro}</p>
               ) : null}
             </Reveal>
+            {/* Dec 2026 (George): "the boxes are all different sizes and
+                heights - fix it" - the grid item RevealStagger wraps each
+                card in (a bare motion.div) already stretches to the row's
+                height by default, but the visible card inside it is a
+                plain block div, which only ever takes its own content
+                height regardless of its parent's - so cards with longer
+                wrapped text (e.g. "Boxes & cartons") grew taller while
+                shorter cards' visible boxes stayed short, leaving ragged
+                bottom edges within the same row. `h-full` on each card
+                (and the enquire tile) makes the visible box actually fill
+                the stretched grid cell instead of just sitting inside it. */}
             <RevealStagger
               className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4"
             >
@@ -436,7 +447,7 @@ export default async function WhiteLabelCoffeePage() {
                   return (
                     <div
                       key={f.name}
-                      className="flex flex-col items-center gap-3 rounded-xl border border-cream-200 bg-cream-100 px-6 py-8 text-center"
+                      className="flex h-full flex-col items-center gap-3 rounded-xl border border-cream-200 bg-cream-100 px-6 py-8 text-center"
                     >
                       <div className="flex h-18 w-18 items-center justify-center rounded-full bg-green-700/10 text-green-700">
                         <FormatIcon size={32} weight="bold" />
@@ -479,7 +490,7 @@ export default async function WhiteLabelCoffeePage() {
                 <Link
                   key="enquire"
                   href="/contact"
-                  className="group flex flex-col items-center justify-center gap-3 rounded-xl bg-green-700 px-6 py-8 text-center text-cream-100 shadow-lg shadow-green-700/20 transition duration-300 hover:-translate-y-0.5 hover:bg-green-900"
+                  className="group flex h-full flex-col items-center justify-center gap-3 rounded-xl bg-green-700 px-6 py-8 text-center text-cream-100 shadow-lg shadow-green-700/20 transition duration-300 hover:-translate-y-0.5 hover:bg-green-900"
                 >
                   <div className="flex h-18 w-18 items-center justify-center rounded-full bg-cream-100/15 text-cream-100">
                     <ChatCircleText size={32} weight="bold" />
