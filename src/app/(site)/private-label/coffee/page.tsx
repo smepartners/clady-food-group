@@ -430,53 +430,68 @@ export default async function WhiteLabelCoffeePage() {
             <RevealStagger
               className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4"
             >
-              {formats.map((f) => {
-                const FormatIcon = FORMAT_ICONS[f.name] ?? Package;
-                return (
-                  <div
-                    key={f.name}
-                    className="flex flex-col items-center gap-3 rounded-xl border border-cream-200 bg-cream-100 px-6 py-8 text-center"
-                  >
-                    <div className="flex h-18 w-18 items-center justify-center rounded-full bg-green-700/10 text-green-700">
-                      <FormatIcon size={32} weight="bold" />
+              {[
+                ...formats.map((f) => {
+                  const FormatIcon = FORMAT_ICONS[f.name] ?? Package;
+                  return (
+                    <div
+                      key={f.name}
+                      className="flex flex-col items-center gap-3 rounded-xl border border-cream-200 bg-cream-100 px-6 py-8 text-center"
+                    >
+                      <div className="flex h-18 w-18 items-center justify-center rounded-full bg-green-700/10 text-green-700">
+                        <FormatIcon size={32} weight="bold" />
+                      </div>
+                      <h3 className="font-semibold text-ink">{f.name}</h3>
+                      <p className="text-xs text-ink-soft">
+                        <span className="font-medium text-olive-600">Ideal for </span>
+                        {f.idealFor}
+                      </p>
+                      <p className="text-xs text-ink-soft">
+                        <span className="font-medium text-olive-600">Typical uses </span>
+                        {f.typicalUses}
+                      </p>
                     </div>
-                    <h3 className="font-semibold text-ink">{f.name}</h3>
-                    <p className="text-xs text-ink-soft">
-                      <span className="font-medium text-olive-600">Ideal for </span>
-                      {f.idealFor}
-                    </p>
-                    <p className="text-xs text-ink-soft">
-                      <span className="font-medium text-olive-600">Typical uses </span>
-                      {f.typicalUses}
-                    </p>
+                  );
+                }),
+                // Dec 2026 (George): "seeing as we have an odd number of
+                // boxes for that section, maybe we make a final one which
+                // is an enquire box?" - 7 formats left the grid's last row
+                // short on lg screens (3 of 4 filled); rather than pad the
+                // layout, the 8th tile is a real enquire CTA, carrying the
+                // "not sure which format's right" copy that used to sit in
+                // a separate line below the grid (dropped from here now
+                // that it lives in the tile). Same card shape/size as the
+                // other seven so the grid stays even, but filled solid
+                // green rather than cream so it still reads as the odd
+                // one out - a CTA, not an eighth format.
+                //
+                // This and the formats above MUST be combined into one
+                // flat array (rather than two sibling `{...}` expressions)
+                // because RevealStagger wraps each of its *top-level*
+                // children in its own motion.div for the stagger animation
+                // - passed as two separate expressions, React nests them
+                // into [[7 formats], link], so RevealStagger wrapped "all
+                // 7 formats" as a single grid cell (stacked on top of each
+                // other) and the enquire tile as a second, instead of 8
+                // separate grid items. Caught from George's screenshot of
+                // the live page showing exactly that stacked-then-sideways
+                // layout.
+                <Link
+                  key="enquire"
+                  href="/contact"
+                  className="group flex flex-col items-center justify-center gap-3 rounded-xl bg-green-700 px-6 py-8 text-center text-cream-100 shadow-lg shadow-green-700/20 transition duration-300 hover:-translate-y-0.5 hover:bg-green-900"
+                >
+                  <div className="flex h-18 w-18 items-center justify-center rounded-full bg-cream-100/15 text-cream-100">
+                    <ChatCircleText size={32} weight="bold" />
                   </div>
-                );
-              })}
-              {/* Dec 2026 (George): "seeing as we have an odd number of
-                  boxes for that section, maybe we make a final one which
-                  is an enquire box?" - 7 formats left the grid's last row
-                  short on lg screens (3 of 4 filled); rather than pad the
-                  layout, the 8th tile is a real enquire CTA, carrying the
-                  "not sure which format's right" copy that used to sit in
-                  a separate line below the grid (dropped from here now
-                  that it lives in the tile). Same card shape/size as the
-                  other seven so the grid stays even, but filled solid
-                  green rather than cream so it still reads as the odd
-                  one out - a CTA, not an eighth format. */}
-              <Link
-                href="/contact"
-                className="group flex flex-col items-center justify-center gap-3 rounded-xl bg-green-700 px-6 py-8 text-center text-cream-100 shadow-lg shadow-green-700/20 transition duration-300 hover:-translate-y-0.5 hover:bg-green-900"
-              >
-                <div className="flex h-18 w-18 items-center justify-center rounded-full bg-cream-100/15 text-cream-100">
-                  <ChatCircleText size={32} weight="bold" />
-                </div>
-                <h3 className="font-semibold text-cream-100">Not sure which format&rsquo;s right?</h3>
-                <p className="text-xs text-cream-100/75">{section.note}</p>
-                <span className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-cream-100">
-                  Get in touch
-                  <ArrowRight size={14} weight="bold" className="transition duration-300 group-hover:translate-x-1" />
-                </span>
-              </Link>
+                  <h3 className="font-semibold text-cream-100">Not sure which format&rsquo;s right?</h3>
+                  <p className="text-xs text-cream-100/75">{section.note}</p>
+                  <span className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-cream-100">
+                    Get in touch
+                    <ArrowRight size={14} weight="bold" className="transition duration-300 group-hover:translate-x-1" />
+                  </span>
+                </Link>,
+              ]}
             </RevealStagger>
           </Section>
         );
