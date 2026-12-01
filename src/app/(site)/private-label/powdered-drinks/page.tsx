@@ -17,7 +17,6 @@ import {
   ImageFrame,
   TextureOverlay,
   StatTile,
-  Pill,
   AccentRule,
 } from "@/components/ui";
 import { Reveal, RevealStagger } from "@/components/reveal";
@@ -135,28 +134,26 @@ export default async function WhiteLabelPowderedDrinksPage() {
           // source doesn't support. Same dark textured panel treatment as
           // the coffee page's sectorsBlock for visual consistency between
           // the two pages.
-          <Section key={section._key}>
-            <div className="relative overflow-hidden rounded-3xl bg-green-900 px-6 py-12 sm:px-10 sm:py-16">
-              <TextureOverlay texture="/texture-leather-gold.jpg" watermark="/logo-icon-watermark-gold.png" blend="mix-blend-soft-light" opacity="opacity-60" />
-              <Reveal className="relative">
-                <h2 className="text-center text-2xl font-semibold text-cream-100 sm:text-3xl">
-                  {section.heading}
-                </h2>
-              </Reveal>
-              <RevealStagger className="relative mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-                {channels.map((c) => {
-                  const ChannelIcon = CHANNEL_ICONS[c.icon] ?? Package;
-                  return (
-                    <div key={c.name} className="group flex flex-col items-center text-center">
-                      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-cream-100 text-green-700 shadow-lg transition duration-300 group-hover:-translate-y-0.5 group-hover:scale-105">
-                        <ChannelIcon size={28} weight="bold" />
-                      </div>
-                      <h3 className="mt-4 font-semibold text-cream-100">{c.name}</h3>
+          <Section key={section._key} className="relative overflow-hidden bg-green-900">
+            <TextureOverlay texture="/texture-leather-gold.jpg" watermark="/logo-icon-watermark-gold.png" blend="mix-blend-soft-light" opacity="opacity-60" />
+            <Reveal className="relative">
+              <h2 className="text-center text-2xl font-semibold text-cream-100 sm:text-3xl">
+                {section.heading}
+              </h2>
+            </Reveal>
+            <RevealStagger className="relative mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+              {channels.map((c) => {
+                const ChannelIcon = CHANNEL_ICONS[c.icon] ?? Package;
+                return (
+                  <div key={c.name} className="group flex flex-col items-center text-center">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-cream-100 text-green-700 shadow-lg transition duration-300 group-hover:-translate-y-0.5 group-hover:scale-105">
+                      <ChannelIcon size={28} weight="bold" />
                     </div>
-                  );
-                })}
-              </RevealStagger>
-            </div>
+                    <h3 className="mt-4 font-semibold text-cream-100">{c.name}</h3>
+                  </div>
+                );
+              })}
+            </RevealStagger>
           </Section>
         );
       }
@@ -192,17 +189,19 @@ export default async function WhiteLabelPowderedDrinksPage() {
         return (
           // Cross-sell to coffee - mirrors the coffee page's own
           // cross-sell block back to this page.
-          <Section key={section._key} pad="pb-14 sm:pb-20">
-            <Reveal className="flex flex-col items-center justify-between gap-6 rounded-xl border border-cream-200 bg-cream-200/40 p-8 text-center sm:flex-row sm:text-left">
-              <div>
-                <h3 className="text-lg font-semibold text-ink">{section.heading}</h3>
-                <p className="mt-2 text-sm text-ink-soft">{section.body}</p>
-              </div>
-              <Pill href={section.href}>
-                {section.linkLabel}
-              </Pill>
-            </Reveal>
-          </Section>
+          <section key={section._key} className="relative bg-green-700 pt-10 text-center sm:pt-14">
+            <Container>
+              <Reveal>
+                <h3 className="text-lg font-semibold text-cream-100">{section.heading}</h3>
+                <p className="mx-auto mt-2 max-w-xl text-sm text-cream-100/80">{section.body}</p>
+                <div className="mt-6 flex justify-center">
+                  <CTAButton href={section.href ?? "/contact"} tone="inverted">
+                    {section.linkLabel}
+                  </CTAButton>
+                </div>
+              </Reveal>
+            </Container>
+          </section>
         );
       case "closingCtaBlock":
         return (
