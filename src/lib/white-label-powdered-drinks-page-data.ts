@@ -1,6 +1,13 @@
 import { sanityFetch } from "@/sanity/lib/client";
 import { urlForImage } from "@/sanity/lib/image";
 import { WHITE_LABEL_POWDERED_DRINKS_PAGE_QUERY } from "@/sanity/lib/queries";
+import {
+  formatsFallback,
+  innovationFallback,
+  type FormatsBlockSection,
+  type InnovationBlockSection,
+  type CtaPairBlockSection,
+} from "@/lib/white-label-shared";
 
 export type ChannelData = { name: string; icon: string };
 
@@ -27,17 +34,18 @@ export type ChannelData = { name: string; icon: string };
 export type IntroBlockSection = { _key: string; _type: "introBlock"; hidden?: boolean; paragraphs?: string[]; image?: string };
 export type OfferBlockSection = { _key: string; _type: "offerBlock"; hidden?: boolean; heading?: string; bullets?: string[]; image?: string };
 export type ChannelsBlockSection = { _key: string; _type: "channelsBlock"; hidden?: boolean; heading?: string; channels?: ChannelData[] };
+export type HowWePartnerBlockSection = { _key: string; _type: "howWePartnerBlock"; hidden?: boolean; heading?: string; paragraphs?: string[] };
 export type ScaleStatsBlockSection = { _key: string; _type: "scaleStatsBlock"; hidden?: boolean; heading?: string; intro?: string };
-export type CrossSellBlockSection = { _key: string; _type: "crossSellBlock"; hidden?: boolean; heading?: string; body?: string; linkLabel?: string; href?: string };
-export type ClosingCtaBlockSection = { _key: string; _type: "closingCtaBlock"; hidden?: boolean; heading?: string; body?: string; ctaLabel?: string };
 
 export type WhiteLabelPowderedDrinksSection =
   | IntroBlockSection
   | OfferBlockSection
   | ChannelsBlockSection
+  | HowWePartnerBlockSection
+  | FormatsBlockSection
+  | InnovationBlockSection
   | ScaleStatsBlockSection
-  | CrossSellBlockSection
-  | ClosingCtaBlockSection;
+  | CtaPairBlockSection;
 
 export type WhiteLabelPowderedDrinksPageContent = {
   hero: { subtext?: string; image?: string; ctaLabel?: string };
@@ -64,8 +72,6 @@ const FALLBACK: WhiteLabelPowderedDrinksPageContent = {
       _type: "introBlock",
       paragraphs: [
         "Through Dutch Maid, Innainstant and Evolving State, we already make instant coffee, hot chocolate, toppings and functional drinks every day — and we bring that same expertise to your range.",
-        "We make private label straightforward. Choose from proven recipes already in production for the fastest route to market, adapt one to give it your own character, or develop something entirely new with our team. We look after the formulation, ingredient sourcing, nutritional and allergen information, blending, packing and quality checks, so you get a finished product that's ready for shelf, counter or machine.",
-        "As a family-rooted business with group-level capability, we can react quickly to new briefs and changing demand without compromising on quality or consistency.",
       ],
       image: "/photo-brand-dutch-maid.jpg",
     },
@@ -82,7 +88,6 @@ const FALLBACK: WhiteLabelPowderedDrinksPageContent = {
         "Matcha — pure & natural, and blends flavoured with on-trend seasonal flavours all year round",
         "Beverage ingredients — bases and blends for high volume operators",
       ],
-      image: "/photo-brand-evolving-state.jpg",
     },
     {
       _key: "fallback-channels",
@@ -98,25 +103,39 @@ const FALLBACK: WhiteLabelPowderedDrinksPageContent = {
       ],
     },
     {
+      _key: "fallback-how-we-partner",
+      _type: "howWePartnerBlock",
+      heading: "How we partner",
+      paragraphs: [
+        "We make private label straightforward. Choose from proven recipes already in production for the fastest route to market, adapt one to give it your own character, or develop something entirely new with our team. We look after the formulation, ingredient sourcing, nutritional and allergen information, blending, packing and quality checks, so you get a finished product that's ready for shelf, counter or machine.",
+        "Operationally, we're known for being responsive. As a family-rooted business with group-level capability, we can react quickly to new briefs and changing demand without compromising on quality or consistency.",
+      ],
+    },
+    formatsFallback("fallback-formats"),
+    innovationFallback("fallback-innovation"),
+    {
       _key: "fallback-scale-stats",
       _type: "scaleStatsBlock",
       heading: "Backed by group scale",
-      intro: "Part of the wider Clady Group, with the manufacturing footprint and track record to back a powdered drinks launch of any size.",
+      intro: "Part of the wider Clady Food Group, with the manufacturing footprint and track record to back a powdered drinks launch of any size.",
     },
     {
-      _key: "fallback-cross-sell",
-      _type: "crossSellBlock",
-      heading: "We also roast and pack white label coffee",
-      body: "Blends built to your brief, plus the full range of pack formats and flavour innovation we offer across coffee and powdered drinks.",
-      linkLabel: "See white label coffee",
-      href: "/private-label/coffee",
-    },
-    {
-      _key: "fallback-closing-cta",
-      _type: "closingCtaBlock",
-      heading: "Talk to us about powdered drinks",
-      body: "Your recipe, our blending and packing lines — a proven range fast, or something entirely your own.",
-      ctaLabel: "Get in touch",
+      _key: "fallback-cta-pair",
+      _type: "ctaPairBlock",
+      cards: [
+        {
+          heading: "We also roast and pack white label coffee",
+          body: "Whole bean, ground and instant coffee, roasted fresh to order and built to your brief.",
+          ctaLabel: "See white label coffee",
+          href: "/private-label/coffee",
+        },
+        {
+          heading: "Talk to us about powdered drinks",
+          body: "Your recipe, our blending and packing lines — a proven range fast, or something entirely your own.",
+          ctaLabel: "Get in touch",
+          href: "/contact",
+        },
+      ],
     },
   ],
 };

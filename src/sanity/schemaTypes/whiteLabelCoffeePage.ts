@@ -125,57 +125,6 @@ export default defineType({
         },
         {
           type: "object",
-          name: "innovationBlock",
-          title: "Innovation & blend development (folded in)",
-          fields: [
-            defineField({ name: "hidden", title: "Hide this section", description: "Temporarily hide this section from the live site without deleting its content.", type: "boolean", initialValue: false }),
-            defineField({ name: "heading", title: "Heading", type: "string" }),
-            defineField({
-              name: "cards",
-              title: "Cards",
-              type: "array",
-              of: [
-                {
-                  type: "object",
-                  name: "innovationCard",
-                  fields: [
-                    defineField({ name: "title", title: "Title", type: "string" }),
-                    defineField({ name: "body", title: "Body", type: "text", rows: 3, description: "Shown only when the card has no tags below." }),
-                    // Added Nov 2026 (round 2) alongside the page.tsx
-                    // rebuild - the first card renders as a tag grid
-                    // (trend icon + label per tag) rather than a body
-                    // paragraph when this is filled in.
-                    defineField({ name: "tags", title: "Tags (renders as an icon grid instead of body text)", type: "array", of: [{ type: "string" }] }),
-                  ],
-                },
-              ],
-            }),
-            // Added Nov 2026 (round 2) - the client's own "White label
-            // copy" brief has a third "Our development process"
-            // subsection here (Brief, Development, Tasting and
-            // refinement, Specification sign-off, Launch and
-            // consistency) that hadn't made it onto the page - see the
-            // innovationBlock render case comment in page.tsx.
-            defineField({
-              name: "process",
-              title: "Our development process (steps)",
-              type: "array",
-              of: [
-                {
-                  type: "object",
-                  name: "step",
-                  fields: [
-                    defineField({ name: "title", title: "Title", type: "string" }),
-                    defineField({ name: "body", title: "Body", type: "string" }),
-                  ],
-                },
-              ],
-            }),
-          ],
-          preview: { prepare: () => ({ title: "Innovation & blend development", subtitle: "Section" }) },
-        },
-        {
-          type: "object",
           name: "formatsBlock",
           title: "Formats we pack into (folded in)",
           fields: [
@@ -209,28 +158,31 @@ export default defineType({
         },
         {
           type: "object",
-          name: "crossSellBlock",
-          title: "Cross-sell to powdered drinks (folded in)",
+          name: "ctaPairBlock",
+          title: "CTA pair (two cards side by side)",
+          description: "Two call-to-action cards shown side by side at the bottom of the page, e.g. the main enquiry CTA and a cross-sell to the other product page.",
           fields: [
             defineField({ name: "hidden", title: "Hide this section", description: "Temporarily hide this section from the live site without deleting its content.", type: "boolean", initialValue: false }),
-            defineField({ name: "heading", title: "Heading", type: "string" }),
-            defineField({ name: "body", title: "Body", type: "text", rows: 3 }),
-            defineField({ name: "linkLabel", title: "Link label", type: "string" }),
-            defineField({ name: "href", title: "Link URL", type: "string", description: "Where 'powdered drinks' lives once that page/section exists." }),
+            defineField({
+              name: "cards",
+              title: "Cards",
+              type: "array",
+              validation: (rule) => rule.max(2),
+              of: [
+                {
+                  type: "object",
+                  name: "ctaCard",
+                  fields: [
+                    defineField({ name: "heading", title: "Heading", type: "string" }),
+                    defineField({ name: "body", title: "Body", type: "text", rows: 3 }),
+                    defineField({ name: "ctaLabel", title: "Button label", type: "string" }),
+                    defineField({ name: "href", title: "Button link", type: "string", initialValue: "/contact" }),
+                  ],
+                },
+              ],
+            }),
           ],
-          preview: { prepare: () => ({ title: "Cross-sell to powdered drinks", subtitle: "Section" }) },
-        },
-        {
-          type: "object",
-          name: "closingCtaBlock",
-          title: "Closing CTA band",
-          fields: [
-            defineField({ name: "hidden", title: "Hide this section", description: "Temporarily hide this section from the live site without deleting its content.", type: "boolean", initialValue: false }),
-            defineField({ name: "heading", title: "Heading", type: "string" }),
-            defineField({ name: "body", title: "Body", type: "text", rows: 2 }),
-            defineField({ name: "ctaLabel", title: "CTA button label", type: "string" }),
-          ],
-          preview: { prepare: () => ({ title: "Closing CTA", subtitle: "Section" }) },
+          preview: { prepare: () => ({ title: "CTA pair", subtitle: "Section" }) },
         },
       ],
     }),

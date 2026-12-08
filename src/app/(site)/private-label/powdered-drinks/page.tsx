@@ -12,14 +12,19 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import {
   Section,
-  Container,
-  CTAButton,
   ImageFrame,
   TextureOverlay,
   StatTile,
   AccentRule,
 } from "@/components/ui";
 import { Reveal, RevealStagger } from "@/components/reveal";
+import {
+  FormatsGridSection,
+  InnovationBandSection,
+  CtaPairSection,
+  OfferListSection,
+  HowWePartnerSection,
+} from "@/components/white-label-sections";
 import { WhiteLabelPowderedDrinksHero } from "@/components/white-label-powdered-drinks-hero";
 import { getWhiteLabelPowderedDrinksPageContent } from "@/lib/white-label-powdered-drinks-page-data";
 import type { WhiteLabelPowderedDrinksSection } from "@/lib/white-label-powdered-drinks-page-data";
@@ -91,39 +96,17 @@ export default async function WhiteLabelPowderedDrinksPage() {
             </div>
           </Section>
         );
-      case "offerBlock": {
-        const bullets = section.bullets ?? [];
-        // What we blend - photo + single-column list. Coffee's matching
-        // "What we can offer" splits into two columns, but this list's
-        // items run noticeably longer (each names several sub-variants),
-        // so a single column keeps each one readable rather than
-        // cramming two wrapping columns side by side.
+      case "offerBlock":
+        // What we blend - Dec 2026 (Zoe): photo removed and spacing
+        // tightened so it rolls on underneath the intro above it.
         return (
-          <Section key={section._key}>
-            <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-              <Reveal className="order-2 lg:order-1">
-                <ImageFrame
-                  seed="clady-white-label-powdered-drinks-offer"
-                  alt="Powdered drinks variety produced by Clady Group"
-                  src={section.image}
-                  aspect="aspect-[4/3]"
-                />
-              </Reveal>
-              <Reveal delay={0.1} className="order-1 lg:order-2">
-                <h2 className="text-2xl font-semibold text-green-700 sm:text-3xl">{section.heading}</h2>
-                <ul className="mt-6 space-y-4">
-                  {bullets.map((b, i) => (
-                    <li key={i} className="flex items-start gap-3">
-                      <Drop size={18} weight="bold" className="mt-0.5 shrink-0 text-gold-700" />
-                      <span className="text-sm text-ink-soft">{b}</span>
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            </div>
-          </Section>
+          <OfferListSection
+            key={section._key}
+            heading={section.heading}
+            bullets={section.bullets ?? []}
+            Icon={Drop}
+          />
         );
-      }
       case "channelsBlock": {
         const channels = section.channels ?? [];
         return (
@@ -157,6 +140,14 @@ export default async function WhiteLabelPowderedDrinksPage() {
           </Section>
         );
       }
+      case "howWePartnerBlock":
+        return <HowWePartnerSection key={section._key} heading={section.heading} paragraphs={section.paragraphs} />;
+      case "formatsBlock":
+        return <FormatsGridSection key={section._key} section={section} />;
+      case "innovationBlock":
+        // Moved here from the coffee page (Dec 2026, Zoe: "this is for
+        // powdered drinks not coffee").
+        return <InnovationBandSection key={section._key} section={section} />;
       case "scaleStatsBlock":
         return (
           // Group scale - same shared stat documents and tinted-panel
@@ -185,47 +176,8 @@ export default async function WhiteLabelPowderedDrinksPage() {
             </div>
           </Section>
         );
-      case "crossSellBlock":
-        return (
-          // Cross-sell to coffee - mirrors the coffee page's own
-          // cross-sell block back to this page.
-          <section key={section._key} className="relative bg-green-700 pt-10 text-center sm:pt-14">
-            <Container>
-              <Reveal>
-                <h3 className="text-lg font-semibold text-cream-100">{section.heading}</h3>
-                <p className="mx-auto mt-2 max-w-xl text-sm text-cream-100/80">{section.body}</p>
-                <div className="mt-6 flex justify-center">
-                  <CTAButton href={section.href ?? "/contact"} tone="inverted">
-                    {section.linkLabel}
-                  </CTAButton>
-                </div>
-              </Reveal>
-            </Container>
-          </section>
-        );
-      case "closingCtaBlock":
-        return (
-          // Closing CTA - same textured green band as every other page's
-          // closing section.
-          <section key={section._key} className="relative overflow-hidden bg-green-700 py-14 text-center sm:py-20">
-            <TextureOverlay />
-            <div className="absolute -left-16 -top-16 h-56 w-56 rounded-full bg-gold-500/15 blur-3xl" />
-            <div className="absolute -bottom-20 -right-10 h-56 w-56 rounded-full bg-olive-400/15 blur-3xl" />
-            <Reveal className="relative">
-              <Container>
-                <h2 className="mx-auto max-w-2xl text-2xl font-semibold text-cream-100 sm:text-3xl">
-                  {section.heading}
-                </h2>
-                <p className="mx-auto mt-4 max-w-xl text-cream-100/80">{section.body}</p>
-                <div className="mt-8 flex justify-center">
-                  <CTAButton href="/contact" tone="inverted">
-                    {section.ctaLabel}
-                  </CTAButton>
-                </div>
-              </Container>
-            </Reveal>
-          </section>
-        );
+      case "ctaPairBlock":
+        return <CtaPairSection key={section._key} section={section} />;
       default:
         return null;
     }

@@ -5,7 +5,7 @@ import { PageHero } from "@/components/page-hero";
  * image/CTA label are driven by Sanity's whiteLabelCoffeePage.hero (see
  * page.tsx), same convention as PrivateLabelHero. */
 export function WhiteLabelCoffeeHero({
-  subheading = "From a proven blend to something entirely your own, our roastery handles every stage so you can put a product on shelf or behind the counter that carries your name.",
+  subheading = "Whether you are searching for an experienced roaster to help secure your brand needs, or are just starting out on your own brand coffee journey, our expertise and capabilities can help make it easier for you.",
   image = "/photo-roastery-floor.jpg",
   ctaLabel = "Talk to us about white label coffee",
 }: {
