@@ -83,3 +83,5 @@ where each one is used.
 | photo-brand-galway-roast.jpg | Galway Roast brand imagery | Unsplash | photo-1753837787691 |
 | photo-brand-dutch-maid.jpg | Dutch Maid brand imagery | Unsplash | photo-1629248990514 |
 | photo-brand-slumberjack.jpg | Slumberjack brand imagery | Unsplash | photo-1619860703338 |
+| clip-white-label-coffee.mp4 / .webm, photo-video-still-white-label-coffee.jpg | White Label Coffee intro (`IntroClipMedia`, Dec 2026) | Client-supplied "CFG Website - Coffee Roaster.mp4" (Zoe, via Drive), recompressed to 1280px, silent, h264 + vp9; poster is a frame grab |
+| clip-white-label-powdered.mp4 / .webm, photo-video-still-white-label-powdered.jpg | White Label Powdered Drinks intro (`IntroClipMedia`, Dec 2026) | Client-supplied "CFG Website - Powdered Drinks.mp4" (Zoe, via Drive), recompressed to 1280px, silent, h264 + vp9; poster is a frame grab |

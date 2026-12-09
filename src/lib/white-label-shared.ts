@@ -8,7 +8,7 @@
 export type StepData = { title: string; body: string };
 export type InnovationCardData = { title: string; body: string; tags?: string[] };
 export type FormatData = { name: string; idealFor: string; typicalUses: string };
-export type CtaCardData = { heading?: string; body?: string; ctaLabel?: string; href?: string };
+export type CtaCardData = { heading?: string; body?: string; ctaLabel?: string; href?: string; featured?: boolean };
 
 export type InnovationBlockSection = {
   _key: string;

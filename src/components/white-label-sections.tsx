@@ -79,7 +79,10 @@ const FORMAT_ICONS: Record<string, IconComponent> = {
 export function FormatsGridSection({ section }: { section: FormatsBlockSection }) {
   const formats = section.formats ?? [];
   return (
-    <Section>
+    // Dec 2026 (Zoe): needs a different background from the section above it.
+    // Pale green wash (the same one the contact page cards use) so it reads
+    // as its own band against both plain cream and tinted cream sections.
+    <Section className="bg-green-700/10">
       <Reveal>
         <h2 className="text-center text-2xl font-semibold text-green-700 sm:text-3xl">{section.heading}</h2>
         {section.intro ? (
@@ -217,20 +220,34 @@ export function InnovationBandSection({ section }: { section: InnovationBlockSec
 // the page still ends dark rather than adding two more cream sections.
 export function CtaPairSection({ section }: { section: CtaPairBlockSection }) {
   const cards = section.cards ?? [];
+  // Dec 2026 (Zoe): the main enquiry CTA takes 2/3 of the row and the
+  // cross-sell 1/3. Done with grid columns rather than col-span because
+  // RevealStagger wraps each card in its own grid item.
+  const featuredIndex = cards.findIndex((c) => c.featured);
+  const columns =
+    cards.length === 2 && featuredIndex === 0
+      ? "sm:grid-cols-[2fr_1fr]"
+      : cards.length === 2 && featuredIndex === 1
+        ? "sm:grid-cols-[1fr_2fr]"
+        : "sm:grid-cols-2";
   return (
     <section className="relative overflow-hidden bg-green-700 py-14 sm:py-20">
       <TextureOverlay />
       <div className="absolute -left-16 -top-16 h-56 w-56 rounded-full bg-gold-500/15 blur-3xl" />
       <div className="absolute -bottom-20 -right-10 h-56 w-56 rounded-full bg-olive-400/15 blur-3xl" />
       <Container>
-        <RevealStagger className="relative grid gap-5 sm:grid-cols-2">
+        <RevealStagger className={`relative grid gap-5 ${columns}`}>
           {cards.map((c, i) => (
             <div
               key={i}
               className="flex h-full flex-col items-center justify-between gap-6 rounded-xl bg-cream-100/10 p-8 text-center ring-1 ring-inset ring-cream-100/15"
             >
               <div>
-                <h2 className="text-xl font-semibold text-cream-100 sm:text-2xl">{c.heading}</h2>
+                <h2
+                  className={`font-semibold text-cream-100 ${c.featured ? "text-2xl sm:text-3xl" : "text-xl"}`}
+                >
+                  {c.heading}
+                </h2>
                 <p className="mt-3 text-cream-100/80">{c.body}</p>
               </div>
               <CTAButton href={c.href ?? "/contact"} tone="inverted">
@@ -245,23 +262,21 @@ export function CtaPairSection({ section }: { section: CtaPairBlockSection }) {
 }
 
 // Powdered drinks "How we partner" (missing from the page until Zoe's
-// Dec 2026 round 3). Full-bleed tinted band so it stays distinct from the
-// cream sections either side of it.
+// Dec 2026 round 3). Dec 2026 (Zoe): the first version had a larger first
+// paragraph and a side-by-side title/text layout used nowhere else, so
+// it's now the same heading-above-body pattern as the other sections, both
+// paragraphs at body size.
 export function HowWePartnerSection({ heading, paragraphs }: { heading?: string; paragraphs?: string[] }) {
   return (
-    <Section className="bg-cream-200/50">
-      <div className="grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
-        <Reveal>
-          <h2 className="text-2xl font-semibold text-green-700 sm:text-3xl">{heading}</h2>
-        </Reveal>
-        <Reveal delay={0.1}>
+    <Section>
+      <Reveal>
+        <h2 className="text-2xl font-semibold text-green-700 sm:text-3xl">{heading}</h2>
+        <div className="mt-6 grid gap-6 text-ink-soft lg:grid-cols-2 lg:gap-12">
           {paragraphs?.map((p, i) => (
-            <p key={i} className={i === 0 ? "text-lg leading-relaxed text-ink" : "mt-4 text-ink-soft"}>
-              {p}
-            </p>
+            <p key={i}>{p}</p>
           ))}
-        </Reveal>
-      </div>
+        </div>
+      </Reveal>
     </Section>
   );
 }

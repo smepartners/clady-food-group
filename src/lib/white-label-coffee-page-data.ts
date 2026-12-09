@@ -110,6 +110,7 @@ const FALLBACK: WhiteLabelCoffeePageContent = {
           body: "Your brief, our roastery — a proven blend fast, or something entirely your own.",
           ctaLabel: "Get in touch",
           href: "/contact",
+          featured: true,
         },
         {
           heading: "We also make white label powdered drinks",

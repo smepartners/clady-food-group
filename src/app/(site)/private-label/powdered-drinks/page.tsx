@@ -12,12 +12,12 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import {
   Section,
-  ImageFrame,
   TextureOverlay,
   StatTile,
   AccentRule,
 } from "@/components/ui";
 import { Reveal, RevealStagger } from "@/components/reveal";
+import { IntroClipMedia } from "@/components/white-label-coffee-intro-media";
 import {
   FormatsGridSection,
   InnovationBandSection,
@@ -86,12 +86,7 @@ export default async function WhiteLabelPowderedDrinksPage() {
                 ))}
               </Reveal>
               <Reveal delay={0.1}>
-                <ImageFrame
-                  seed="clady-white-label-powdered-drinks-intro"
-                  alt="Powdered drinks blending at Clady Group"
-                  src={section.image}
-                  aspect="aspect-[4/3]"
-                />
+                <IntroClipMedia name="white-label-powdered" alt="Powdered drinks blending at Clady Group" aspect="aspect-[4/3]" />
               </Reveal>
             </div>
           </Section>

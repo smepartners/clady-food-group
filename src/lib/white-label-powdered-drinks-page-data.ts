@@ -134,6 +134,7 @@ const FALLBACK: WhiteLabelPowderedDrinksPageContent = {
           body: "Your recipe, our blending and packing lines — a proven range fast, or something entirely your own.",
           ctaLabel: "Get in touch",
           href: "/contact",
+          featured: true,
         },
       ],
     },

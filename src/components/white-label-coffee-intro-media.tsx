@@ -3,46 +3,45 @@
 import { useReducedMotion } from "motion/react";
 
 /**
- * Intro section media for the White Label Coffee page (page.tsx's
- * introBlock case). Previously a static photo (ImageFrame). Rebuilt Nov
- * 2026 per Zoe's feedback: "shall we change the image to a hopper of
- * moving coffee beans to add some movement to the page?" - rather than
- * commissioning new footage, this reuses clip-roasting-beans.mp4/.webm,
- * real client-supplied footage (a 1.5s window of video-company-story.mp4,
- * slowed and forward/reverse looped - see public/PHOTO-CREDITS.md) that
- * was cut for an earlier "hero grid" concept that's no longer in the
- * codebase, so it's sitting unused. It's roasting beans in motion rather
- * than literally a hopper, but it's the closest real footage available
- * without commissioning anything new.
+ * Intro media for the White Label Coffee and White Label Powdered Drinks
+ * pages (each page's introBlock). Dec 2026 (Zoe): client-supplied footage
+ * replaces the earlier stand-in (a loop cut from the company story video)
+ * - the coffee roaster clip for the coffee page and the powdered drinks
+ * clip for the powdered page. See public/PHOTO-CREDITS.md.
  *
  * Same aspect/overflow wrapper as ImageFrame so it drops into the same
- * two-column layout without any surrounding layout changes, and the same
- * reduced-motion fallback pattern as capabilities-video-panel.tsx (static
- * poster frame, no animation).
+ * two-column layout, and the same reduced-motion fallback pattern as
+ * capabilities-video-panel.tsx (static poster frame, no animation).
  */
-export function IntroRoastingBeansMedia({ aspect = "aspect-[4/3]" }: { aspect?: string }) {
+export function IntroClipMedia({
+  name,
+  alt,
+  aspect = "aspect-[4/3]",
+}: {
+  /** Base name of the files in /public: clip-<name>.webm/.mp4 and photo-video-still-<name>.jpg */
+  name: string;
+  alt: string;
+  aspect?: string;
+}) {
   const reduce = useReducedMotion();
+  const poster = `/photo-video-still-${name}.jpg`;
   return (
     <div className={`relative overflow-hidden ${aspect}`}>
       {reduce ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src="/photo-video-still-roasting-beans.jpg"
-          alt="Coffee beans in motion during roasting at Clady Group"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
+        <img src={poster} alt={alt} className="absolute inset-0 h-full w-full object-cover" />
       ) : (
         <video
           autoPlay
           muted
           loop
           playsInline
-          poster="/photo-video-still-roasting-beans.jpg"
-          aria-label="Coffee beans in motion during roasting at Clady Group"
+          poster={poster}
+          aria-label={alt}
           className="absolute inset-0 h-full w-full object-cover"
         >
-          <source src="/clip-roasting-beans.webm" type="video/webm" />
-          <source src="/clip-roasting-beans.mp4" type="video/mp4" />
+          <source src={`/clip-${name}.webm`} type="video/webm" />
+          <source src={`/clip-${name}.mp4`} type="video/mp4" />
         </video>
       )}
     </div>

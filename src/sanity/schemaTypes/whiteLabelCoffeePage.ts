@@ -177,6 +177,7 @@ export default defineType({
                     defineField({ name: "body", title: "Body", type: "text", rows: 3 }),
                     defineField({ name: "ctaLabel", title: "Button label", type: "string" }),
                     defineField({ name: "href", title: "Button link", type: "string", initialValue: "/contact" }),
+                    defineField({ name: "featured", title: "Main CTA (shown at 2/3 width)", type: "boolean", initialValue: false }),
                   ],
                 },
               ],

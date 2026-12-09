@@ -18,7 +18,7 @@ import {
 } from "@/components/ui";
 import { Reveal, RevealStagger } from "@/components/reveal";
 import { WhiteLabelCoffeeHero } from "@/components/white-label-coffee-hero";
-import { IntroRoastingBeansMedia } from "@/components/white-label-coffee-intro-media";
+import { IntroClipMedia } from "@/components/white-label-coffee-intro-media";
 import { FormatsGridSection, CtaPairSection, OfferListSection } from "@/components/white-label-sections";
 import { getWhiteLabelCoffeePageContent } from "@/lib/white-label-coffee-page-data";
 import type { WhiteLabelCoffeeSection } from "@/lib/white-label-coffee-page-data";
@@ -79,7 +79,7 @@ export default async function WhiteLabelCoffeePage() {
                     own comment). section.image/ImageFrame is no longer
                     used here, kept on the type for Studio compatibility
                     in case an editor still wants a static photo instead. */}
-                <IntroRoastingBeansMedia aspect="aspect-[4/3]" />
+                <IntroClipMedia name="white-label-coffee" alt="Coffee roasting in the drum at Clady Group" aspect="aspect-[4/3]" />
               </Reveal>
             </div>
           </Section>
