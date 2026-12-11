@@ -11,11 +11,11 @@ import {
 
 export type ChannelData = { name: string; icon: string };
 
-// New (Nov 2026, round 2 of Zoe's White Label Coffee feedback). George
+// New (Nov 2026, round 2 of Zoe's Private Label Coffee feedback). George
 // confirmed a dedicated page: "no search volume for it so it won't be
 // traffic driving but might add value/make CFG seem larger/more well
 // established". Sourced from the client's own "White label copy" brief
-// doc, which has a full parallel "White label powdered drinks" section
+// doc, which has a full parallel "Private label powdered drinks" section
 // (its own intro, "what we blend" list, "who we work with" channels and
 // closing CTA) that had never made it onto the site - only a one-line
 // cross-sell blurb on the coffee page.
@@ -125,9 +125,9 @@ const FALLBACK: WhiteLabelPowderedDrinksPageContent = {
       _type: "ctaPairBlock",
       cards: [
         {
-          heading: "We also roast and pack white label coffee",
+          heading: "We also roast and pack private label coffee",
           body: "Whole bean, ground and instant coffee, roasted fresh to order and built to your brief.",
-          ctaLabel: "See white label coffee",
+          ctaLabel: "See private label coffee",
           href: "/private-label/coffee",
         },
         {

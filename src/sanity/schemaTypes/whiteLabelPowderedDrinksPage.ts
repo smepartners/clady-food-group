@@ -1,6 +1,6 @@
 import { defineField, defineType } from "sanity";
 
-// New (Nov 2026, round 2 of Zoe's White Label Coffee feedback) - George
+// New (Nov 2026, round 2 of Zoe's Private Label Coffee feedback) - George
 // confirmed this should be split out as its own page ("no search volume
 // for it so it won't be traffic driving but might add value/make CFG
 // seem larger/more well established"), matching the parallel "White
@@ -15,13 +15,13 @@ import { defineField, defineType } from "sanity";
 // development aren't repeated here - the brief itself treats both as
 // covering coffee and powdered drinks together ("We fill coffee and
 // powdered drinks into a wide range of formats..."), and they're already
-// built on the White Label Coffee page for the same no-search-volume
+// built on the Private Label Coffee page for the same no-search-volume
 // reason that page folds them in rather than splitting them out (see
 // whiteLabelCoffeePage.ts). crossSellBlock below links back there instead
 // of duplicating that content.
 export default defineType({
   name: "whiteLabelPowderedDrinksPage",
-  title: "White Label Powdered Drinks page",
+  title: "Private Label Powdered Drinks page",
   type: "document",
   fields: [
     defineField({
@@ -225,5 +225,5 @@ export default defineType({
       ],
     }),
   ],
-  preview: { prepare() { return { title: "White Label Powdered Drinks page" }; } },
+  preview: { prepare() { return { title: "Private Label Powdered Drinks page" }; } },
 });

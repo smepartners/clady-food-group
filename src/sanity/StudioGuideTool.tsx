@@ -89,7 +89,7 @@ function StudioGuideTool() {
 
       <div style={h2}>Editing a page</div>
       <Step n={1} title="Pick the page">
-        {"Home page, About page, Private Label page, White Label Coffee page, CSR page and Contact page are pinned at the top of the Content list, above the divider. Each one is a single document - there's nothing to \"create\", just open it and edit."}
+        {"Home page, About page, Private Label page, Private Label Coffee page, CSR page and Contact page are pinned at the top of the Content list, above the divider. Each one is a single document - there's nothing to \"create\", just open it and edit."}
       </Step>
       <Step n={2} title="Edit the fields">
         {"Each section of the page (hero, intro, etc.) is broken into its own fields with plain English labels. Edit text directly; for an image field, click it to upload or replace the photo."}
@@ -116,7 +116,7 @@ function StudioGuideTool() {
       </Step>
       <div style={note}>
         <strong>Where this works today:</strong>{" "}
-        {"every content section (not the hero) on Home, About, Private Label, CSR and White Label Coffee, plus every section on any page you build yourself (see below). If you want the same toggle added to a section that doesn't have one yet, ask Discoverable."}
+        {"every content section (not the hero) on Home, About, Private Label, CSR and Private Label Coffee, plus every section on any page you build yourself (see below). If you want the same toggle added to a section that doesn't have one yet, ask Discoverable."}
       </div>
 
       <div style={h2}>Building a new page</div>

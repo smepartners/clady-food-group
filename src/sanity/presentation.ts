@@ -25,10 +25,10 @@ export const presentationLocations: PresentationPluginOptions["resolve"] = {
       locations: [{ title: "Private Label page", href: "/private-label" }],
     }),
     whiteLabelCoffeePage: defineLocations({
-      locations: [{ title: "White Label Coffee page", href: "/private-label/coffee" }],
+      locations: [{ title: "Private Label Coffee page", href: "/private-label/coffee" }],
     }),
     whiteLabelPowderedDrinksPage: defineLocations({
-      locations: [{ title: "White Label Powdered Drinks page", href: "/private-label/powdered-drinks" }],
+      locations: [{ title: "Private Label Powdered Drinks page", href: "/private-label/powdered-drinks" }],
     }),
     csrPage: defineLocations({
       locations: [{ title: "CSR page", href: "/csr" }],

@@ -31,7 +31,7 @@ import type { WhiteLabelPowderedDrinksSection } from "@/lib/white-label-powdered
 import { getScaleStats } from "@/lib/private-label-page-data";
 
 export const metadata: Metadata = {
-  title: "White Label Powdered Drinks",
+  title: "Private Label Powdered Drinks",
   description:
     "Own-label hot chocolate, instant coffee mixes and functional drinks, blended and packed to your specification by Clady Group.",
 };
@@ -45,13 +45,13 @@ const FALLBACK_SCALE_STATS = [
   { value: "100s", label: "Specialist and private label brands produced", icon: "Package" },
 ];
 
-// New (Nov 2026, round 2 of Zoe's White Label Coffee feedback) - George:
+// New (Nov 2026, round 2 of Zoe's Private Label Coffee feedback) - George:
 // "no search volume for it so it won't be traffic driving but might add
 // value/make CFG seem larger/more well established". Mirrors the White
 // Label Coffee page's architecture (page.tsx in the sibling folder) -
 // one reorderable `sections` array from Sanity, hero full-bleed above it
 // - built from the same "White label copy" brief doc, which turned out
-// to have a full parallel "White label powdered drinks" section that had
+// to have a full parallel "Private label powdered drinks" section that had
 // never made it onto the site (see the chat this was flagged in).
 //
 // Formats and Innovation & blend development aren't repeated here - the

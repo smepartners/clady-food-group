@@ -1,6 +1,6 @@
 import { PageHero } from "@/components/page-hero";
 
-/** White Label Powdered Drinks' opening hero - same full-bleed photography
+/** Private Label Powdered Drinks' opening hero - same full-bleed photography
  * pattern as every other secondary page (see page-hero.tsx). subtext/
  * image/CTA label are driven by Sanity's whiteLabelPowderedDrinksPage.hero
  * (see page.tsx), same convention as WhiteLabelCoffeeHero. */
@@ -19,7 +19,7 @@ export function WhiteLabelPowderedDrinksHero({
       alt="Powdered drinks production at Clady Group's production facility"
       heading={
         <>
-          White label powdered drinks — <em className="italic text-gold-500">made to your recipe.</em>
+          Private label powdered drinks — <em className="italic text-gold-500">made to your recipe.</em>
         </>
       }
       subheading={subheading}

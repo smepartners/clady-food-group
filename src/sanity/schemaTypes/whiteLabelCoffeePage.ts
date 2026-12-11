@@ -19,7 +19,7 @@ import { defineField, defineType } from "sanity";
 // is part of the same reorderable list.
 export default defineType({
   name: "whiteLabelCoffeePage",
-  title: "White Label Coffee page",
+  title: "Private Label Coffee page",
   type: "document",
   fields: [
     defineField({
@@ -188,5 +188,5 @@ export default defineType({
       ],
     }),
   ],
-  preview: { prepare() { return { title: "White Label Coffee page" }; } },
+  preview: { prepare() { return { title: "Private Label Coffee page" }; } },
 });

@@ -43,7 +43,7 @@ const FALLBACK: WhiteLabelCoffeePageContent = {
     subtext:
       "Whether you are searching for an experienced roaster to help secure your brand needs, or are just starting out on your own brand coffee journey, our expertise and capabilities can help make it easier for you.",
     image: "/photo-roastery-floor.jpg",
-    ctaLabel: "Talk to us about white label coffee",
+    ctaLabel: "Talk to us about private label coffee",
   },
   sections: [
     {
@@ -106,14 +106,14 @@ const FALLBACK: WhiteLabelCoffeePageContent = {
       _type: "ctaPairBlock",
       cards: [
         {
-          heading: "Talk to us about white label coffee",
+          heading: "Talk to us about private label coffee",
           body: "Your brief, our roastery — a proven blend fast, or something entirely your own.",
           ctaLabel: "Get in touch",
           href: "/contact",
           featured: true,
         },
         {
-          heading: "We also make white label powdered drinks",
+          heading: "We also make private label powdered drinks",
           body: "Hot chocolate, instant coffee mixes, toppings and functional blends, through Dutch Maid, Innainstant and Evolving State.",
           ctaLabel: "See powdered drinks",
           href: "/private-label/powdered-drinks",

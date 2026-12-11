@@ -25,9 +25,9 @@ import type { WhiteLabelCoffeeSection } from "@/lib/white-label-coffee-page-data
 import { getScaleStats } from "@/lib/private-label-page-data";
 
 export const metadata: Metadata = {
-  title: "White Label Coffee",
+  title: "Private Label Coffee",
   description:
-    "Own-label and white label coffee, roasted, blended and packed to your specification by Clady Group.",
+    "Own-label and private label coffee, roasted, blended and packed to your specification by Clady Group.",
 };
 
 const SECTOR_ICONS: Record<string, typeof Storefront> = { Storefront, Coffee, ForkKnife, Rocket, Gift };

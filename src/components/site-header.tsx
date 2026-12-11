@@ -17,12 +17,12 @@ const NAV = [
   { href: "/csr", label: "CSR" },
 ];
 
-// Dec 2026 (Zoe): White Label Coffee and White Label Powdered Drinks added
+// Dec 2026 (Zoe): Private Label Coffee and Private Label Powdered Drinks added
 // to the nav, as a Private Label dropdown (same pattern as Our Brands).
 const PRIVATE_LABEL_LINKS = [
   { href: "/private-label", label: "Private Label overview" },
-  { href: "/private-label/coffee", label: "White Label Coffee" },
-  { href: "/private-label/powdered-drinks", label: "White Label Powdered Drinks" },
+  { href: "/private-label/coffee", label: "Private Label Coffee" },
+  { href: "/private-label/powdered-drinks", label: "Private Label Powdered Drinks" },
 ];
 
 /**
