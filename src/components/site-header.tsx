@@ -13,9 +13,16 @@ import { BRANDS } from "@/lib/brands";
 // matches the priority order set on the /brands index page rather than
 // drifting out of sync with it the way the two lists just had.
 const NAV = [
-  { href: "/private-label", label: "Private Label" },
   { href: "/about", label: "About Us" },
   { href: "/csr", label: "CSR" },
+];
+
+// Dec 2026 (Zoe): White Label Coffee and White Label Powdered Drinks added
+// to the nav, as a Private Label dropdown (same pattern as Our Brands).
+const PRIVATE_LABEL_LINKS = [
+  { href: "/private-label", label: "Private Label overview" },
+  { href: "/private-label/coffee", label: "White Label Coffee" },
+  { href: "/private-label/powdered-drinks", label: "White Label Powdered Drinks" },
 ];
 
 /**
@@ -34,6 +41,51 @@ const NAV = [
  * later with no full-bleed hero would need this revisited.
  */
 const EXCLUDE_OVERLAY: string[] = [];
+
+function NavDropdown({
+  href,
+  label,
+  items,
+  solid,
+  wide = false,
+}: {
+  href: string;
+  label: string;
+  items: { href: string; label: string }[];
+  solid: boolean;
+  wide?: boolean;
+}) {
+  return (
+    <div className="group relative">
+      <Link
+        href={href}
+        className={`relative flex items-center gap-1 py-1 transition after:absolute after:-bottom-0.5 after:left-0 after:h-0.5 after:w-0 after:rounded-full after:bg-gold-500 after:transition-all after:duration-300 hover:after:w-full ${
+          solid ? "hover:text-green-700" : "hover:text-cream-100"
+        }`}
+      >
+        {label}
+        <CaretDown size={12} weight="bold" className="transition duration-200 group-hover:rotate-180" />
+      </Link>
+      <div
+        className={`invisible absolute left-1/2 top-full z-20 ${
+          wide ? "w-72" : "w-56"
+        } -translate-x-1/2 pt-3 opacity-0 transition duration-200 group-hover:visible group-hover:opacity-100`}
+      >
+        <div className="overflow-hidden rounded-xl border border-cream-200 bg-cream-100 py-2 shadow-xl shadow-green-900/10">
+          {items.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="block px-4 py-2.5 text-sm text-ink-soft transition hover:bg-cream-200/60 hover:text-green-700"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -74,30 +126,13 @@ export function SiteHeader() {
             solid ? "text-ink-soft" : "text-cream-100/90"
           }`}
         >
-          <div className="group relative">
-            <Link
-              href="/brands"
-              className={`relative flex items-center gap-1 py-1 transition after:absolute after:-bottom-0.5 after:left-0 after:h-0.5 after:w-0 after:rounded-full after:bg-gold-500 after:transition-all after:duration-300 hover:after:w-full ${
-                solid ? "hover:text-green-700" : "hover:text-cream-100"
-              }`}
-            >
-              Our Brands
-              <CaretDown size={12} weight="bold" className="transition duration-200 group-hover:rotate-180" />
-            </Link>
-            <div className="invisible absolute left-1/2 top-full z-20 w-56 -translate-x-1/2 pt-3 opacity-0 transition duration-200 group-hover:visible group-hover:opacity-100">
-              <div className="overflow-hidden rounded-xl border border-cream-200 bg-cream-100 py-2 shadow-xl shadow-green-900/10">
-                {BRANDS.map((b) => (
-                  <Link
-                    key={b.slug}
-                    href={`/brands/${b.slug}`}
-                    className="block px-4 py-2.5 text-sm text-ink-soft transition hover:bg-cream-200/60 hover:text-green-700"
-                  >
-                    {b.name}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
+          <NavDropdown
+            href="/brands"
+            label="Our Brands"
+            solid={solid}
+            items={BRANDS.map((b) => ({ href: `/brands/${b.slug}`, label: b.name }))}
+          />
+          <NavDropdown href="/private-label" label="Private Label" solid={solid} items={PRIVATE_LABEL_LINKS} wide />
           {NAV.map((item) => (
             <Link
               key={item.href}
@@ -152,6 +187,25 @@ export function SiteHeader() {
                 className="rounded-md px-2 py-2 text-sm text-ink-soft/80 transition hover:bg-cream-200 hover:text-green-700"
               >
                 {b.name}
+              </Link>
+            ))}
+          </div>
+          <Link
+            href="/private-label"
+            onClick={() => setOpen(false)}
+            className="rounded-md px-2 py-2.5 transition hover:bg-cream-200 hover:text-green-700"
+          >
+            Private Label
+          </Link>
+          <div className="ml-2 flex flex-col gap-0.5 border-l border-cream-200 pl-3">
+            {PRIVATE_LABEL_LINKS.slice(1).map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className="rounded-md px-2 py-2 text-sm text-ink-soft/80 transition hover:bg-cream-200 hover:text-green-700"
+              >
+                {l.label}
               </Link>
             ))}
           </div>

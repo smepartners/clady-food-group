@@ -83,6 +83,7 @@ const FALLBACK: WhiteLabelPowderedDrinksPageContent = {
         "Hot chocolate — classic, luxury, reduced sugar and flavoured, across white, milk and dark chocolate",
         "Instant and speciality coffee mixes — cappuccino, latte, mocha and flavoured coffees",
         "Milk, whitener and cappuccino topping",
+        "Chai",
         "Frappé, milkshake and iced drink bases",
         "Functional and wellness blends — protein, mushroom, adaptogen, vitamin and collagen drinks",
         "Matcha — pure & natural, and blends flavoured with on-trend seasonal flavours all year round",
